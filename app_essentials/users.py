@@ -126,6 +126,8 @@ class User(firebaseObject):
             v["price"], incomplete = target.calculate_price(**v["options"])
             if not incomplete:
                 new_cart[k] = v
+            else:
+                print("incomplete:", k)
         #print(new_cart)
         return new_cart
 
