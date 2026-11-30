@@ -117,6 +117,8 @@ class User(firebaseObject):
         for k, v in self.cart.items():
             #print(k)
             target = prods.get_single(v["product_id"])
+            if target is None:
+                print("deleted", k)
             if target.esborrat or target.amagat:
                 print("hidden", k)
                 continue
