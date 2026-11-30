@@ -479,7 +479,7 @@ def index(lan ="cat", favicon = True):
     slide_list = [[slide, storage_url.format("portada", slide.split("/")[-1])] for slide in slides if
                   slide.split("/")[-1] != ""]
     html = template(lan=lan, templates=["index", "galeria"], slides= slide_list, hide_title=False,
-                    title=True, # TODO: Enable title after promo
+                    title=False, # TODO: Enable title after promo
                     max_gallery=8,
                     show_banner=True, show_newsletter=False, show_prom=True,  show_descompte=True)
     return html
