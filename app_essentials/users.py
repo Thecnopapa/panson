@@ -118,10 +118,10 @@ class User(firebaseObject):
             #print(k)
             target = prods.get_single(v["product_id"])
             if target.esborrat or target.amagat:
-                #print("hidden")
+                print("hidden", k)
                 continue
             if target.unanounced():
-                #print("unanounced")
+                print("unanounced:", k)
                 continue
             v["price"], incomplete = target.calculate_price(**v["options"])
             if not incomplete:
