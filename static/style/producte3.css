@@ -123,6 +123,27 @@ body {
     max-width: 60vw;
 
 }
+#purchase-info {
+    padding-bottom: 2vh;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+}
+.missatge-triple {
+    width: 30%;
+    max-width: 30%;
+    font-weight: bold;
+    text-align: center;
+    line-height: 150%;
+}
+
+.missatge-triple:first-of-type{
+    text-align: left;
+}
+.missatge-triple:last-of-type{
+    text-align: right;
+}
 
 #product-description {
     font-size: var(--font-size-small);
@@ -199,7 +220,7 @@ body {
     position: relative;
     align-items: center;
     justify-content: center;
-    padding-bottom: 4vh;
+    padding-bottom: 2vh;
     padding-top: 4vh;
 
 }
@@ -477,7 +498,7 @@ body {
 
 
 .missatge-enviament{
-    display: none;
+    display: none !important;
     flex-direction: column;
     margin-top: 1vh;
     font-size: var(--font-size-extra-small);

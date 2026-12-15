@@ -33,15 +33,15 @@
     {% endfor %}
     </div>
     <div class="arrows {{ 'invisible' if utils.len(producte.imatges) <= 1 }}">
-		<img class="main-arrow left" src="/static/media/arrow.svg" onclick="slideshowScroll(this.parentElement.previousElementSibling, 'prev')">
-		<img class="main-arrow right" src="/static/media/arrow.svg" onclick="slideshowScroll(this.parentElement.previousElementSibling, 'next')">
-	</div>
+        <img class="main-arrow left" src="/static/media/arrow.svg" onclick="slideshowScroll(this.parentElement.previousElementSibling, 'prev')">
+        <img class="main-arrow right" src="/static/media/arrow.svg" onclick="slideshowScroll(this.parentElement.previousElementSibling, 'next')">
+    </div>
     <div class="bubble-container {{ 'hidden' if utils.len(producte.imatges) <= 1 }}">
-    	<div class="bubbles">
-	    {% for n, imatge in utils.enumerate(producte.imatges) %}
-	    	<div class="bubble" onclick="slideshowScroll(this.parentElement.parentElement.previousElementSibling, '{{ n }}')"></div>
-	    {% endfor %}
-    	</div>
+        <div class="bubbles">
+        {% for n, imatge in utils.enumerate(producte.imatges) %}
+            <div class="bubble" onclick="slideshowScroll(this.parentElement.parentElement.previousElementSibling, '{{ n }}')"></div>
+        {% endfor %}
+        </div>
 
     </div>
 
@@ -70,11 +70,11 @@
 
             {% if producte.opcions["materials"] != None %}
                 <fieldset class="materials-producte {{ "hide" if utils.len(producte.opcions["materials"].keys()) == 1 }}" >
-			<legend class="loc" loc="pro_material">{{loc.pro_material }}</legend>
+            <legend class="loc" loc="pro_material">{{loc.pro_material }}</legend>
                     {% for n, (material, info) in utils.enumerate(producte.opcions["materials"].items()) %}
                         <div>
                             <input type="radio" name="material" price="{{ info.get("preu", 0) }}" class="material-input" value="{{ material }}" {{ "checked" if n==0 }}>
-			    <label>{{ loc["mat_"+material] }}</label>
+                <label>{{ loc["mat_"+material] }}</label>
                         </div>
                     {% endfor %}
                 </fieldset>
@@ -88,14 +88,14 @@
 
                     <div class="options">
                         {% for n in range(producte.opcions.get("n_colors", 1)) %}
-			<legend class="pro_color_titol"><span class="loc" loc="pro_color_singular">{{loc.pro_color_singular}}</span>
-				{{ loc[producte.opcions.get("extra_colors", [""]*n)[n]] if producte.opcions.get("extra_colors", [""]*(n+1))[n] != "" }}:
-			<span class="selected-color-text"></span>
-			</legend>
+            <legend class="pro_color_titol"><span class="loc" loc="pro_color_singular">{{loc.pro_color_singular}}</span>
+                {{ loc[producte.opcions.get("extra_colors", [""]*n)[n]] if producte.opcions.get("extra_colors", [""]*(n+1))[n] != "" }}:
+            <span class="selected-color-text"></span>
+            </legend>
 
                             <fieldset class="color-selector colors-producte#{{ n }}">
                                 {% for color, info in producte.opcions["colors"].items() %}
-				<label title="{{ loc["color-"+color] }}" class="colour-label {{ producte.opcions.get("extra_colors", []*n)[n] }}" style="/*background-color:{{ loc["colours_"+color] }};*/ --color: {{ loc["colours_"+color] }};" color={{loc["color_"+color]}} onclick="selectColour(this, '{{ loc["color_"+color] }}')">
+                <label title="{{ loc["color-"+color] }}" class="colour-label {{ producte.opcions.get("extra_colors", []*n)[n] }}" style="/*background-color:{{ loc["colours_"+color] }};*/ --color: {{ loc["colours_"+color] }};" color={{loc["color_"+color]}} onclick="selectColour(this, '{{ loc["color_"+color] }}')">
                                     <input type="radio" name="color#{{ n }}" class="hidden-input color-input" price="{{ info.get("preu", 0) }}" value="{{ color  }}">
                                     </label>
                                 {% endfor %}
@@ -110,13 +110,13 @@
 
             {% if producte.opcions["variacions"] != None %}
                 <fieldset class="option-field variacions-producte {{ "hide" if utils.len(producte.opcions["variacions"].keys()) == 1 }}">
-			        <legend class="loc" loc="pro_variacio">{{loc.pro_variacio}}</legend>
+                    <legend class="loc" loc="pro_variacio">{{loc.pro_variacio}}</legend>
                     <div class="options variations">
 
                     {% for n, (variacio, info) in utils.enumerate(utils.sort_by_keys(producte.opcions["variacions"], ["preu", "ordre"]).items()) %}
                         <div class="option variation" style="background-color:{{loc.misc["colours"][loc["var_"+variacio+"_color"]] }}">
                             <label class="text-label" onclick="selectVariation(this)">
-				                <input type="radio" name="variacio" price="{{ info.get("preu", 0) }}" class="hidden-input variation-input" value="{{ variacio }}" {{ "checked=true" if info.get("link", "") == "" }} link="{{ info.get("link", "") }}">
+                                <input type="radio" name="variacio" price="{{ info.get("preu", 0) }}" class="hidden-input variation-input" value="{{ variacio }}" {{ "checked=true" if info.get("link", "") == "" }} link="{{ info.get("link", "") }}">
                                 {{ loc["var_"+variacio] }}
                             </label>
                         </div>
@@ -127,17 +127,17 @@
                         <input name="variacio" type="hidden" value="NA">
             {% endif %}
 
-	    {% if producte["totes_talles"]  %}
-	    	{% if producte.tipus == "anell" %}
-			{% set llista_talles = ["XS", "S", "M", "L", "XL"] %}
-		{% elif producte.tipus %}
-			{% set llista_talles = ["45cm" ,"50cm"] %}
-		{% else %}
-			{% set llista_talles = [] %}
-		{% endif %}
-	    {% else %}
-	    	{% set llista_talles = [] %}
-	    {%endif%}
+        {% if producte["totes_talles"]  %}
+            {% if producte.tipus == "anell" %}
+            {% set llista_talles = ["XS", "S", "M", "L", "XL"] %}
+        {% elif producte.tipus %}
+            {% set llista_talles = ["45cm" ,"50cm"] %}
+        {% else %}
+            {% set llista_talles = [] %}
+        {% endif %}
+        {% else %}
+            {% set llista_talles = [] %}
+        {%endif%}
 
             {% if producte.opcions["talles"] != None or producte["totes_talles"] %}
                 <fieldset class="talles-producte option-field" name="text:talla">
@@ -160,7 +160,7 @@
                                 <label class="text-label">
                                 {% if producte.opcions["talles"] != None %}
                                     {% if talla in producte.opcions.get("talles", {}).keys() %}
-				    {% set info = producte.opcions["talles"][talla] %}
+                    {% set info = producte.opcions["talles"][talla] %}
                                         <input  type="radio" name="talla" price="{{ info.get("preu", 0) }}" link="{{ info.get("link", "") }}"  qty="{{ info.get("qty", 0) }}" class="hidden-input size-input" value="{{ talla }}" onchange="selectSize(this);updatePrice();">
                                     {% else %}
                                         <input  type="radio" name="talla" price="0" qty="0" class="hidden-input size-input" value="{{ talla }}" onchange="selectSize(this);updatePrice();">
@@ -190,13 +190,13 @@
                     {% endif %}
 
                     </div>
-		    {% if producte.tipus in ["anell"] %}
+            {% if producte.tipus in ["anell"] %}
                     <div id="info-talles" class="clickable underlined" onclick="track('InfoTallesProducte');showPopup(this.nextElementSibling)">{{ loc.pro_graella_talles }}</div>
                     <div class="popup-info" id="popup-talles" onclick="event.stopPropagation()">
-			{{ talles_macros.info_talles(onclick_cell="selectSizeTable(this);") }}
+            {{ talles_macros.info_talles(onclick_cell="selectSizeTable(this);") }}
 
                     </div>
-		    {% endif %}
+            {% endif %}
 
                 </fieldset>
             {% else %}
@@ -215,14 +215,21 @@
 
             </div>
              <div id="final-price"> <span class="preu-producte"></span> &#8364;</div>
-	     	<div class="add-to-cart black-button" onclick="submitToCart(this)"><span class="add-to-cart-text loc" loc="pro_afegir_carret">{{ loc.pro_afegir_carret}}</span>
-		 <div class="cart-loading slow-image" background="/static/media/loading.gif"></div>
-	     </div>
+
+            <div class="add-to-cart black-button" onclick="submitToCart(this)"><span class="add-to-cart-text loc" loc="pro_afegir_carret">{{ loc.pro_afegir_carret}}</span>
+         <div class="cart-loading slow-image" background="/static/media/loading.gif"></div>
+         </div>
             <div id="missatge-lent" class="missatge-enviament loc" style="display: none" loc="pro_enviament_lent">{{ loc.pro_enviament_lent }}</div>
             <div id="missatge-rapid" class="missatge-enviament loc" style="display: none" loc="pro_enviament_rapid">{{ loc.pro_enviament_rapid }}</div>
-	    <div id="missing-info" class="popup-info loc" loc="pro_missing_details"><p>{{ loc.pro_missing_details }}</p></div>
+        <div id="missing-info" class="popup-info loc" loc="pro_missing_details"><p>{{ loc.pro_missing_details }}</p></div>
         </form>
+        <div id="purchase-info">
+            <div id="missatge-garantia" class="missatge-triple  loc" loc="pro_garantia">{{ loc.pro_garantia |safe}}</div>
+            <div id="missatge-enviament-pre" class="missatge-triple loc" loc="pro_enviament">{{ loc.pro_enviament |safe}}</div>
+            <div id="missatge-enviament-pre" class="missatge-triple loc" loc="pro_devolucions">{{ loc.pro_devolucions |safe}}</div>
+        </div>
     {% endif %}
+
 
     {% if loc.lan == "cat" %}
         <div id="product-description" >{{ producte.descripcio | safe}}</div>
@@ -264,8 +271,8 @@
     {% endif %}
     {% if producte.bucket == "bespoke" %}
     <div class="explicacio-contacte loc" loc="pro_explicacio_contacte">{{ loc.pro_explicacio_contacte }}</div>
-    	{% import 'contacte.html' as contacte with context%}
-	{{ contacte.contact_form(prefix=False, subject=False, target="bespoke") }}
+        {% import 'contacte.html' as contacte with context%}
+    {{ contacte.contact_form(prefix=False, subject=False, target="bespoke") }}
     {% endif %}
     </div>
 </div>
