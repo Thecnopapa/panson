@@ -224,9 +224,18 @@
         <div id="missing-info" class="popup-info loc" loc="pro_missing_details"><p>{{ loc.pro_missing_details }}</p></div>
         </form>
         <div id="purchase-info">
-            <div id="missatge-garantia" class="missatge-triple  loc" loc="pro_garantia">{{ loc.pro_garantia |safe}}</div>
-            <div id="missatge-enviament-pre" class="missatge-triple loc" loc="pro_enviament">{{ loc.pro_enviament |safe}}</div>
-            <div id="missatge-enviament-pre" class="missatge-triple loc" loc="pro_devolucions">{{ loc.pro_devolucions |safe}}</div>
+            <div class="info-element">
+                <div class="info-icon loc" loc="pro_garantia_icon">{{ loc.pro_garantia_icon |safe}}</div>
+                <div id="missatge-garantia" class="missatge-triple  loc" loc="pro_garantia">{{ loc.pro_garantia |safe}}</div>
+            </div>
+            <div class="info-element">
+                <div class="info-icon loc" loc="pro_enviament_icon">{{ loc.pro_enviament_icon |safe}}</div>
+                <div id="missatge-enviament-pre" class="missatge-triple loc" loc="pro_enviament">{{ loc.pro_enviament |safe}}</div>
+            </div>
+            <div class="info-element">
+                <div class="info-icon loc" loc="pro_devolucions_icon">{{ loc.pro_devolucions_icon |safe}}</div>
+                <div id="missatge-enviament-pre" class="missatge-triple loc" loc="pro_devolucions">{{ loc.pro_devolucions |safe}}</div>
+            </div>
         </div>
     {% endif %}
 

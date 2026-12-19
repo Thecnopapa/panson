@@ -129,20 +129,42 @@ body {
     flex-direction: row;
     width: 100%;
     justify-content: space-between;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
 }
 .missatge-triple {
-    width: 30%;
-    max-width: 30%;
     font-weight: bold;
-    text-align: center;
     line-height: 150%;
+    height: fit-content;
+    text-align: left;
+    height: fit-content;
+    width: fit-content;
+    max-width: fit-content;
 }
 
-.missatge-triple:first-of-type{
-    text-align: left;
+.info-element {
+    display: flex;
+    flex-direction: row;
+    width: 30%;
+    justify-content: center;
+    height: fit-content;
 }
-.missatge-triple:last-of-type{
+
+.info-icon {
+    margin-right: 1em;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: auto;
+}
+.info-element:first-of-type{
+    text-align: left;
+    justify-content: flex-start;
+}
+.info-element:last-of-type{
     text-align: right;
+    justify-content: flex-end;
 }
 
 #product-description {
@@ -945,6 +967,12 @@ body {
 
     .missatge-enviament{
         color: gray;
+    }
+    .info-icon {
+        margin-right: 0.5em;
+    }
+    .missatge-triple {
+        font-size: var(--font-size-extra-small);
     }
 
 
