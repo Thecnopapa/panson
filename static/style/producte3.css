@@ -979,9 +979,17 @@ body {
     .missatge-triple {
         font-size: calc(var(--font-size-extra-small) - 2px );
     }
-    #purchase-info{
+    #missatge-devolucions-pre{
     }
+    #missatge-enviament-pre{
+    }
+    #purchase-info{
+        padding-top: 1vh;
+        padding-bottom: 3vh;
+    }
+
     .info-element{
+        width: fit-content;
 
     }
 
