@@ -977,7 +977,12 @@ body {
         margin-right: 0.5em;
     }
     .missatge-triple {
-        font-size: var(--font-size-extra-small);
+        font-size: calc(var(--font-size-extra-small) - 2px );
+    }
+    #purchase-info{
+    }
+    .info-element{
+
     }
 
 
