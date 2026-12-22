@@ -1,5 +1,5 @@
 let slideIndex = 0;
-showSlides();
+//showSlides();
 
 function showSlides() {
   let i;
@@ -39,7 +39,7 @@ function showSlides() {
     slideIndex++;}
 
 
-  //setTimeout(showSlides, 5000); // Change image every 2 seconds
+  setTimeout(showSlides, 5000); // Change image every 2 seconds
 }
 
 
