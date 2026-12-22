@@ -40,6 +40,10 @@
              <div class="slide-content"><div class="slide fast-image" background="{{ imgs.get_url("imatges", imgs.get_fixed("portada").imatges[0]) }}"></div></div>
         </div>
 
+    {% if (loc.ind_mostrar_boto_novetats == "si" or ((loc.ind_mostrar_boto_novetats == "test") and ("test" in host or "127" in host or "192" in host)) ) %}
+        <div id="novetats-wrapper"><div id="novetats" class="boto-novetats loc" loc="ind_novetats" style="color:{{loc.ind_novetats_color}}; background-color: {{loc.ind_novetats_color_fons}}" onclick="location.href='/{{ loc.lan }}/productes/?query=novetat=true'">{{loc.ind_novetats}}</div></div>
+    {% endif %}
+
     </div>
 
 <div id="index-subtitle"><h1 class="loc" loc="ind_subtitol">{{ loc.ind_subtitol }}</h1></div>
